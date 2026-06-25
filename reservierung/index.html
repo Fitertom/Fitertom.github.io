@@ -1,0 +1,632 @@
+<!DOCTYPE html><html lang="de"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Reservieren Sie Ihren Tisch bei NOIR – freien Tisch direkt im interaktiven Saalplan wählen, in Echtzeit verfügbar."><meta name="theme-color" content="#0c0b0a"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="https://noir-muenchen.de/reservierung/"><!-- Open Graph / Social --><meta property="og:type" content="restaurant"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="NOIR Fine Dining"><meta property="og:title" content="Tisch reservieren — NOIR Fine Dining München"><meta property="og:description" content="Reservieren Sie Ihren Tisch bei NOIR – freien Tisch direkt im interaktiven Saalplan wählen, in Echtzeit verfügbar."><meta property="og:url" content="https://noir-muenchen.de/reservierung/"><meta property="og:image" content="https://images.unsplash.com/photo-1481833761820-0509d3217039?auto=format&fit=crop&w=1200&h=630&q=80"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Tisch reservieren — NOIR Fine Dining München"><meta name="twitter:description" content="Reservieren Sie Ihren Tisch bei NOIR – freien Tisch direkt im interaktiven Saalplan wählen, in Echtzeit verfügbar."><meta name="twitter:image" content="https://images.unsplash.com/photo-1481833761820-0509d3217039?auto=format&fit=crop&w=1200&h=630&q=80"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"><title>Tisch reservieren — NOIR Fine Dining München</title><link rel="stylesheet" href="/_astro/datenschutz.B4fxlf_s.css">
+<link rel="stylesheet" href="/_astro/reservierung.BCugUvDA.css"></head> <body> <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-3 focus:rounded focus:bg-brass-400 focus:px-4 focus:py-2 focus:text-night">Zum Inhalt springen</a>  <header class="fixed inset-x-0 top-0 z-40 transition-all duration-500 bg-night/85 backdrop-blur border-b border-line" data-header data-transparent="false"> <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 sm:px-8"> <a href="/" class="font-display text-2xl font-medium tracking-wide text-ivory">
+NOIR<span class="text-brass-400">.</span> </a> <nav class="hidden items-center gap-7 md:flex" aria-label="Hauptnavigation"> <a href="/menu" class="relative px-1 py-2 text-sm font-light tracking-wide transition-colors hover:text-ivory text-muted"> Speisekarte  </a><a href="/reservierung" aria-current="page" class="relative px-1 py-2 text-sm font-light tracking-wide transition-colors hover:text-ivory text-brass-300"> Reservierung <span class="absolute inset-x-1 -bottom-px h-px bg-brass-400"></span> </a> </nav> <div class="flex items-center gap-3"> <a href="/reservierung" class="hidden rounded-full border border-brass-400/60 px-5 py-2.5 text-sm font-light tracking-wide text-brass-300 transition-all hover:bg-brass-400 hover:text-night sm:inline-block">Tisch reservieren</a> <!-- Burger-Button (nur mobil) --> <button type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü öffnen" class="grid h-11 w-11 place-items-center rounded-full text-ivory ring-1 ring-line transition-colors hover:border-brass-400 hover:text-brass-300 md:hidden"> <svg data-icon-open class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"> <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5"></path> </svg> <svg data-icon-close class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"> <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"></path> </svg> </button> </div> </div> <!-- Scrim hinter dem mobilen Menü --> <div data-overlay aria-hidden="true" class="fixed inset-0 z-30 hidden bg-night/70 backdrop-blur-[1px] md:hidden"></div> <!-- Mobiles Menü (weiches Auf-/Zuklappen) --> <nav id="mobile-menu" data-menu aria-label="Mobile Navigation" class="relative z-40 mobile-menu md:hidden"> <div> <div class="border-t border-line bg-night/95 backdrop-blur"> <ul class="mx-auto max-w-6xl space-y-1 px-5 py-4"> <li> <a href="/menu" data-menu-link class="block rounded-sm px-4 py-3 text-base font-light tracking-wide transition-colors hover:text-brass-300 text-ivory">Speisekarte</a> </li><li> <a href="/reservierung" data-menu-link aria-current="page" class="block rounded-sm px-4 py-3 text-base font-light tracking-wide transition-colors hover:text-brass-300 text-brass-300">Reservierung</a> </li> <li class="pt-2"> <a href="/reservierung" data-menu-link class="block rounded-full bg-brass-400 px-5 py-3 text-center text-sm font-medium uppercase tracking-[0.18em] text-night">Tisch reservieren</a> </li> </ul> </div> </div> </nav> </header> <script>
+  const header = document.querySelector("[data-header]");
+  const transparent = header?.dataset.transparent === "true";
+  if (transparent) {
+    const onScroll = () => {
+      const on = window.scrollY > 12;
+      header.classList.toggle("bg-night/85", on);
+      header.classList.toggle("backdrop-blur", on);
+      header.classList.toggle("border-b", on);
+      header.classList.toggle("border-line", on);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  // Burger-Menü
+  const toggle = document.querySelector("[data-menu-toggle]");
+  const menu = document.querySelector("[data-menu]");
+  const iconOpen = document.querySelector("[data-icon-open]");
+  const iconClose = document.querySelector("[data-icon-close]");
+  const overlay = document.querySelector("[data-overlay]");
+  const isOpen = () => menu.hasAttribute("data-open");
+  const setMenu = (open) => {
+    if (open) menu.setAttribute("data-open", ""); else menu.removeAttribute("data-open");
+    iconOpen.classList.toggle("hidden", open);
+    iconClose.classList.toggle("hidden", !open);
+    overlay?.classList.toggle("hidden", !open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
+  };
+  toggle?.addEventListener("click", () => setMenu(!isOpen()));
+  overlay?.addEventListener("click", () => setMenu(false));
+  document.querySelectorAll("[data-menu-link]").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && isOpen()) { setMenu(false); toggle.focus(); } });
+  window.matchMedia("(min-width: 768px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
+</script> <main id="main"> <section id="reservierung" class="py-24 sm:py-32" data-astro-cid-cpupgr3s> <div class="mx-auto max-w-7xl px-5 sm:px-8" data-astro-cid-cpupgr3s> <div class="mx-auto max-w-2xl text-center" data-astro-cid-cpupgr3s> <p class="eyebrow" data-astro-cid-cpupgr3s>Reservierung</p> <div class="mx-auto mt-6 rule-gold is-center" data-astro-cid-cpupgr3s></div> <h1 class="mt-7 text-4xl text-ivory sm:text-5xl" data-astro-cid-cpupgr3s>
+Waehlen Sie Ihren Tisch
+<span class="block italic text-brass-300" data-astro-cid-cpupgr3s>direkt im Saalplan.</span> </h1> <p class="mx-auto mt-5 max-w-xl text-lg font-light text-muted" data-astro-cid-cpupgr3s>
+Freie Tische reagieren auf Beruehrung mit warmem Licht. Belegte Plaetze bleiben sichtbar,
+        werden aber ueber die Lichtmaske abgedunkelt.
+</p> </div> <form id="res-form" novalidate class="mt-10 rounded-sm border border-line bg-surface p-4 shadow-deep sm:p-8" data-astro-cid-cpupgr3s> <div data-astro-cid-cpupgr3s> <label for="r-guests" class="mb-1.5 block text-sm font-normal text-muted" data-astro-cid-cpupgr3s>Gaeste *</label> <select id="r-guests" name="guests" required class="w-full rounded-sm border border-line bg-night px-4 py-3 text-ivory outline-none transition focus:border-brass-400" data-astro-cid-cpupgr3s> <option value="1" data-astro-cid-cpupgr3s>1 Person</option><option value="2" selected data-astro-cid-cpupgr3s>2 Personen</option><option value="3" data-astro-cid-cpupgr3s>3 Personen</option><option value="4" data-astro-cid-cpupgr3s>4 Personen</option><option value="5" data-astro-cid-cpupgr3s>5 Personen</option><option value="6" data-astro-cid-cpupgr3s>6 Personen</option><option value="7" data-astro-cid-cpupgr3s>7 Personen</option><option value="8" data-astro-cid-cpupgr3s>8 Personen</option><option value="9" data-astro-cid-cpupgr3s>9 Personen</option><option value="10" data-astro-cid-cpupgr3s>10 Personen</option><option value="11" data-astro-cid-cpupgr3s>11 Personen</option><option value="12" data-astro-cid-cpupgr3s>12 Personen</option> </select> </div> <fieldset class="mt-5 min-w-0 border-0 p-0" data-astro-cid-cpupgr3s> <legend class="mb-2 flex items-center justify-between text-sm font-normal text-muted" data-astro-cid-cpupgr3s> <span data-astro-cid-cpupgr3s>Datum &amp; Uhrzeit *</span> <span class="text-xs text-muted/70" data-astro-cid-cpupgr3s>Reservierung ab 2 Std. im Voraus</span> </legend> <!-- Touch/Mobil: Scroll-Rad --> <div data-dt-mobile data-astro-cid-cpupgr3s> <div class="dt-picker" data-picker data-astro-cid-cpupgr3s> <div class="dt-picker__col dt-picker__col--date" data-wheel="date" tabindex="0" role="spinbutton" aria-label="Datum" data-astro-cid-cpupgr3s></div> <div class="dt-picker__col" data-wheel="hour" tabindex="0" role="spinbutton" aria-label="Stunde" data-astro-cid-cpupgr3s></div> <div class="dt-picker__sep" aria-hidden="true" data-astro-cid-cpupgr3s>:</div> <div class="dt-picker__col" data-wheel="minute" tabindex="0" role="spinbutton" aria-label="Minute" data-astro-cid-cpupgr3s></div> <div class="dt-picker__center" aria-hidden="true" data-astro-cid-cpupgr3s></div> </div> </div> <!-- Desktop/PC: klassische Dropdowns --> <div data-dt-desktop data-astro-cid-cpupgr3s> <div data-astro-cid-cpupgr3s> <span class="mb-1.5 block text-xs font-normal text-muted" data-astro-cid-cpupgr3s>Datum</span> <select data-date-sel aria-label="Datum" class="w-full rounded-sm border border-line bg-night px-4 py-3 text-ivory outline-none transition focus:border-brass-400" data-astro-cid-cpupgr3s></select> </div> <div data-astro-cid-cpupgr3s> <span class="mb-1.5 block text-xs font-normal text-muted" data-astro-cid-cpupgr3s>Uhrzeit</span> <select data-time-sel aria-label="Uhrzeit" class="w-full rounded-sm border border-line bg-night px-4 py-3 text-ivory outline-none transition focus:border-brass-400" data-astro-cid-cpupgr3s></select> </div> </div> </fieldset> <div class="mt-7 grid gap-5 xl:grid-cols-[minmax(0,1fr)_280px]" data-astro-cid-cpupgr3s> <div class="min-w-0" data-astro-cid-cpupgr3s> <div data-plan-wrap data-astro-cid-cpupgr3s> <div class="floor-plan" data-plan role="group" aria-label="Fotografischer Saalplan - Tisch waehlen" data-astro-cid-cpupgr3s> <img class="floor-plan__photo" src="/dayrestoran.png" width="1536" height="1024" alt="" decoding="async" data-astro-cid-cpupgr3s> <img class="floor-plan__night" src="/mightresto.png" width="1536" height="1024" alt="" decoding="async" data-astro-cid-cpupgr3s> <img class="floor-plan__height" src="/heightmapresto.png" width="1264" height="842" alt="" decoding="async" data-astro-cid-cpupgr3s> <div class="floor-plan__relief" aria-hidden="true" data-astro-cid-cpupgr3s></div> <div class="floor-plan__ambient" aria-hidden="true" data-astro-cid-cpupgr3s></div> <div class="floor-plan__occupied" aria-hidden="true" data-astro-cid-cpupgr3s></div> <div class="floor-plan__cinema" aria-hidden="true" data-astro-cid-cpupgr3s></div> <img class="floor-plan__light-canvas" data-light-tex alt="" decoding="async" aria-hidden="true" data-astro-cid-cpupgr3s> <img class="floor-plan__light-canvas" data-light-tex alt="" decoding="async" aria-hidden="true" data-astro-cid-cpupgr3s> <div class="floor-plan__hits" data-astro-cid-cpupgr3s> <button type="button" class="table-hit table-hit--rect" data-id="1" data-seats="4" data-zone="Fenster" style="--x:33.7%; --y:12.4%; --w:9%; --h:10%;" aria-label="Tisch 1, 4 Plaetze, Fenster" data-astro-cid-cpupgr3s> <span data-astro-cid-cpupgr3s>Tisch 1</span> </button><button type="button" class="table-hit table-hit--rect" data-id="2" data-seats="4" data-zone="Fenster" style="--x:50.3%; --y:12.5%; --w:9.2%; --h:10%;" aria-label="Tisch 2, 4 Plaetze, Fenster" data-astro-cid-cpupgr3s> <span data-astro-cid-cpupgr3s>Tisch 2</span> </button><button type="button" class="table-hit table-hit--rect" data-id="3" data-seats="4" data-zone="Fenster" style="--x:68.2%; --y:12.4%; --w:9%; --h:10%;" aria-label="Tisch 3, 4 Plaetze, Fenster" data-astro-cid-cpupgr3s> <span data-astro-cid-cpupgr3s>Tisch 3</span> </button><button type="button" class="table-hit table-hit--rect" data-id="4" data-seats="4" data-zone="Fenster" style="--x:86.5%; --y:12.5%; --w:9%; --h:10%;" aria-label="Tisch 4, 4 Plaetze, Fenster" data-astro-cid-cpupgr3s> <span data-astro-cid-cpupgr3s>Tisch 4</span> </button><button type="button" class="table-hit table-hit--round" data-id="5" data-seats="6" data-zone="Salon" style="--x:34.3%; --y:35%; --w:10.6%; --h:14.6%;" aria-label="Tisch 5, 6 Plaetze, Salon" data-astro-cid-cpupgr3s> <span data-astro-cid-cpupgr3s>Tisch 5</span> </button><button type="button" class="table-hit table-hit--rect" data-id="6" data-seats="6" data-zone="Mitte" style="--x:51.1%; --y:33.8%; --w:16.6%; --h:10.4%;" aria-label="Tisch 6, 6 Plaetze, Mitte" data-astro-cid-cpupgr3s> <span data-astro-cid-cpupgr3s>Tisch 6</span> </button><button type="button" class="table-hit table-hit--round" data-id="7" data-seats="6" data-zone="Salon" style="--x:69.7%; --y:35%; --w:11%; --h:14.8%;" aria-label="Tisch 7, 6 Plaetze, Salon" data-astro-cid-cpupgr3s> <span data-astro-cid-cpupgr3s>Tisch 7</span> </button><button type="button" class="table-hit table-hit--rect" data-id="8" data-seats="12" data-zone="Grosse Tafel" style="--x:50.6%; --y:55.8%; --w:25%; --h:12.4%;" aria-label="Tisch 8, 12 Plaetze, Grosse Tafel" data-astro-cid-cpupgr3s> <span data-astro-cid-cpupgr3s>Tisch 8</span> </button><button type="button" class="table-hit table-hit--rect" data-id="9" data-seats="8" data-zone="Terrasse" style="--x:33.6%; --y:80%; --w:20.8%; --h:12.6%;" aria-label="Tisch 9, 8 Plaetze, Terrasse" data-astro-cid-cpupgr3s> <span data-astro-cid-cpupgr3s>Tisch 9</span> </button><button type="button" class="table-hit table-hit--round" data-id="10" data-seats="6" data-zone="Salon" style="--x:70.5%; --y:79.4%; --w:11.6%; --h:15%;" aria-label="Tisch 10, 6 Plaetze, Salon" data-astro-cid-cpupgr3s> <span data-astro-cid-cpupgr3s>Tisch 10</span> </button><button type="button" class="table-hit table-hit--rect" data-id="11" data-seats="6" data-zone="Private Nische" style="--x:91%; --y:36%; --w:10.8%; --h:13%;" aria-label="Tisch 11, 6 Plaetze, Private Nische" data-astro-cid-cpupgr3s> <span data-astro-cid-cpupgr3s>Tisch 11</span> </button><button type="button" class="table-hit table-hit--rect" data-id="12" data-seats="6" data-zone="Private Nische" style="--x:91%; --y:53.4%; --w:10.8%; --h:13%;" aria-label="Tisch 12, 6 Plaetze, Private Nische" data-astro-cid-cpupgr3s> <span data-astro-cid-cpupgr3s>Tisch 12</span> </button> </div> </div> </div> </div> <aside class="rounded-sm border border-line bg-night p-5" data-info aria-live="polite" data-astro-cid-cpupgr3s> <p class="eyebrow !text-muted" data-astro-cid-cpupgr3s>Tisch-Info</p> <div data-info-empty class="mt-4 text-sm font-light text-muted" data-astro-cid-cpupgr3s>
+Tisch antippen oder mit der Tastatur auswaehlen.
+</div> <div data-info-card class="mt-4 hidden" data-astro-cid-cpupgr3s> <div class="flex items-center gap-3" data-astro-cid-cpupgr3s> <span data-info-num class="grid h-12 w-12 place-items-center rounded-full bg-brass-400 font-display text-2xl text-night" data-astro-cid-cpupgr3s>-</span> <div data-astro-cid-cpupgr3s> <p data-info-zone class="font-display text-xl text-ivory" data-astro-cid-cpupgr3s>-</p> <p data-info-seats class="text-sm font-light text-muted" data-astro-cid-cpupgr3s>-</p> </div> </div> <p data-info-status class="mt-4 inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium" data-astro-cid-cpupgr3s></p> </div> <div class="mt-5 space-y-2 border-t border-line pt-4 text-xs font-light text-muted" data-astro-cid-cpupgr3s> <p class="flex items-center gap-2" data-astro-cid-cpupgr3s><span class="inline-block h-3 w-3 rounded-full bg-[#d4af6a]" data-astro-cid-cpupgr3s></span> frei und antippbar</p> <p class="flex items-center gap-2" data-astro-cid-cpupgr3s><span class="inline-block h-3 w-3 rounded-full bg-[#1b1512] ring-1 ring-[#6b3b32]" data-astro-cid-cpupgr3s></span> belegt</p> <p class="flex items-center gap-2" data-astro-cid-cpupgr3s><span class="inline-block h-3 w-3 rounded-full bg-[#20201f] ring-1 ring-line" data-astro-cid-cpupgr3s></span> zu klein fuer Ihre Gruppe</p> </div> </aside> </div> <div class="mt-4 flex flex-col items-start gap-2 rounded-sm border border-dashed border-line px-4 py-3 text-sm sm:flex-row sm:items-center sm:justify-between" data-astro-cid-cpupgr3s> <p class="font-light text-muted" data-summary-text data-astro-cid-cpupgr3s>Bitte Uhrzeit und freien Tisch waehlen.</p> <button type="button" data-clear class="hidden text-xs font-light text-brass-300 underline-offset-4 hover:underline" data-astro-cid-cpupgr3s>Auswahl zuruecksetzen</button> </div> <input type="hidden" name="tisch" id="r-tisch" data-astro-cid-cpupgr3s> <input type="hidden" name="time" id="r-time" data-astro-cid-cpupgr3s> <input type="hidden" name="date" id="r-date" data-astro-cid-cpupgr3s> <div class="mt-8 border-t border-line pt-7" data-astro-cid-cpupgr3s> <p class="eyebrow !text-muted" data-astro-cid-cpupgr3s>Ihre Kontaktdaten</p> <div class="mt-4 grid gap-5 sm:grid-cols-2" data-astro-cid-cpupgr3s> <div data-astro-cid-cpupgr3s> <label for="r-name" class="mb-1.5 block text-sm font-normal text-muted" data-astro-cid-cpupgr3s>Name *</label> <input id="r-name" name="name" type="text" required autocomplete="name" class="w-full rounded-sm border border-line bg-night px-4 py-3 text-ivory outline-none transition focus:border-brass-400" data-astro-cid-cpupgr3s> </div> <div data-astro-cid-cpupgr3s> <label for="r-tel" class="mb-1.5 block text-sm font-normal text-muted" data-astro-cid-cpupgr3s>Telefon *</label> <input id="r-tel" name="tel" type="tel" required autocomplete="tel" inputmode="tel" class="w-full rounded-sm border border-line bg-night px-4 py-3 text-ivory outline-none transition focus:border-brass-400" data-astro-cid-cpupgr3s> </div> </div> <div class="mt-5" data-astro-cid-cpupgr3s> <label for="r-email" class="mb-1.5 block text-sm font-normal text-muted" data-astro-cid-cpupgr3s>E-Mail *</label> <input id="r-email" name="email" type="email" required autocomplete="email" inputmode="email" class="w-full rounded-sm border border-line bg-night px-4 py-3 text-ivory outline-none transition focus:border-brass-400" data-astro-cid-cpupgr3s> <p class="mt-1.5 text-xs font-light text-muted" data-astro-cid-cpupgr3s>An diese Adresse senden wir Ihre Bestaetigung.</p> </div> <div class="mt-5" data-astro-cid-cpupgr3s> <label for="r-msg" class="mb-1.5 block text-sm font-normal text-muted" data-astro-cid-cpupgr3s>Anmerkungen</label> <textarea id="r-msg" name="msg" rows="2" placeholder="Allergien, Anlass, Tischwunsch ..." class="w-full resize-none rounded-sm border border-line bg-night px-4 py-3 text-ivory outline-none transition placeholder:text-muted/50 focus:border-brass-400" data-astro-cid-cpupgr3s></textarea> </div> <button type="submit" class="mt-6 w-full rounded-full bg-brass-400 px-6 py-3.5 text-sm font-medium uppercase tracking-[0.18em] text-night transition-colors hover:bg-brass-300" data-astro-cid-cpupgr3s>
+Reservierung anfragen
+</button> <p id="res-hint" role="status" aria-live="polite" class="mt-3 text-center text-sm" data-astro-cid-cpupgr3s></p> </div> </form> </div> </section>  <script>
+  (() => {
+    const loadAt = (mins) => {
+      const hf = mins / 60;
+      const lunch = Math.exp(-Math.pow(hf - 13.2, 2) / 1.5) * 0.58;
+      const dinner = Math.exp(-Math.pow(hf - 20.1, 2) / 2.0) * 0.88;
+      return Math.min(0.9, 0.1 + lunch + dinner);
+    };
+
+    const form = document.getElementById("res-form");
+    if (!form) return;
+
+    const plan = form.querySelector("[data-plan]");
+    const picker = form.querySelector("[data-picker]");
+    const dateCol = picker.querySelector('[data-wheel="date"]');
+    const hourCol = picker.querySelector('[data-wheel="hour"]');
+    const minCol = picker.querySelector('[data-wheel="minute"]');
+    const dateSel = form.querySelector("[data-date-sel]");
+    const timeSel = form.querySelector("[data-time-sel]");
+    const tableBtns = [...form.querySelectorAll(".table-hit")];
+    const lightLayers = [...form.querySelectorAll("[data-light-tex]")];
+    let frontLayer = 0;
+    const guestsSel = document.getElementById("r-guests");
+    const dateInput = document.getElementById("r-date");
+    const tischInput = document.getElementById("r-tisch");
+    const timeInput = document.getElementById("r-time");
+    const summaryText = form.querySelector("[data-summary-text]");
+    const clearBtn = form.querySelector("[data-clear]");
+    const hint = document.getElementById("res-hint");
+    const infoEmpty = form.querySelector("[data-info-empty]");
+    const infoCard = form.querySelector("[data-info-card]");
+
+    // ---- Datum/Uhrzeit-Modell (24h, ohne Jahr) ----
+    const OPEN_START = 12 * 60, OPEN_END = 22 * 60 + 30;
+    const HOURS = []; for (let h = 12; h <= 22; h++) HOURS.push(h);
+    const MINUTES = [0, 30];
+    const SLOTS = []; // alle gültigen Minuten-im-Tag für das Desktop-Dropdown
+    for (const h of HOURS) for (const m of MINUTES) SLOTS.push(h * 60 + m);
+    const ITEM_H = 44; // muss --row-h im CSS entsprechen
+    const pad = (n) => String(n).padStart(2, "0");
+    const fmtTime = (mins) => `${pad(Math.floor(mins / 60))}:${pad(mins % 60)}`;
+
+    const now = new Date();
+    const nowMins = now.getHours() * 60 + now.getMinutes();
+    const dateItems = [];
+    for (let i = 0; i < 46; i++) {
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+      const label = i === 0 ? "Heute" : i === 1 ? "Morgen"
+        : d.toLocaleDateString("de-DE", { weekday: "short", day: "numeric", month: "short" });
+      dateItems.push({ label, value: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`, date: d });
+    }
+
+    let dateIdx = 0, hourIdx = 0, minIdx = 0;
+    let selectedId = null;
+
+    const selMins = () => HOURS[hourIdx] * 60 + MINUTES[minIdx];
+    const lowerBound = () => (dateIdx === 0 ? nowMins + 120 : OPEN_START);
+    const dateSeed = () => { const d = dateItems[dateIdx].date; return (d.getMonth() + 1) * 41 + d.getDate() * 7; };
+
+    // Запечённые текстуры света: одна на стол, грузим в фоне.
+    const TEX = (id) => `/lights/table-${id}-light.png`;
+    const texCache = new Map();
+    let preloadQueue = [];
+    let preloadActive = false;
+    let preloadStarted = false;
+
+    const texLoaded = (id) => {
+      const img = texCache.get(id);
+      return !!img && img.complete && img.naturalWidth > 0;
+    };
+
+    function cacheTexture(id) {
+      let img = texCache.get(id);
+      if (img) return img;
+      img = new Image();
+      img.decoding = "async";
+      img.src = TEX(id);
+      texCache.set(id, img);
+      return img;
+    }
+
+    // Свободные на текущий слот столы — вперёд очереди, остальные следом.
+    function prioritizePreload() {
+      preloadQueue.sort((a, b) => {
+        const fa = preloadFreeState(a) ? 0 : 1;
+        const fb = preloadFreeState(b) ? 0 : 1;
+        return fa - fb;
+      });
+    }
+
+    function preloadFreeState(id) {
+      const el = tableBtns.find((e) => Number(e.dataset.id) === id);
+      return el ? stateOf(el) === "free" : false;
+    }
+
+    function pumpPreload() {
+      if (preloadActive) return;
+      const next = preloadQueue.find((id) => !texLoaded(id));
+      if (next === undefined) return;
+      preloadActive = true;
+      const img = cacheTexture(next);
+      const done = () => {
+        preloadActive = false;
+        preloadQueue = preloadQueue.filter((id) => id !== next);
+        pumpPreload();
+      };
+      if (img.complete) done();
+      else {
+        img.onload = done;
+        img.onerror = done;
+      }
+    }
+
+    function startPreload() {
+      if (preloadStarted) return;
+      preloadStarted = true;
+      preloadQueue = tableBtns.map((e) => Number(e.dataset.id));
+      prioritizePreload();
+      pumpPreload();
+    }
+
+    // Кроссфейд между двумя слоями текстур света. opacity задаёт яркость
+    // (1 — выбранный стол, 0.5 — превью при наведении).
+    function applyTexture(id, opacity) {
+      const img = cacheTexture(id);
+      const op = String(opacity);
+      const front = lightLayers[frontLayer];
+      if (front.src === img.src && front.style.opacity === op) return;
+      const back = lightLayers[frontLayer ^ 1];
+      back.src = img.src;
+      back.style.opacity = "0"; // anchor start value before transition
+      front.style.opacity = "0";
+      frontLayer ^= 1;
+      // rAF ensures browser registers opacity=0 before animating to target
+      const target = back;
+      requestAnimationFrame(() => { target.style.opacity = op; });
+    }
+
+    // Выбранный стол: полная яркость + затемнение фона (дыра по форме света).
+    function showTexture(id) {
+      applyTexture(id, 1);
+      plan.style.setProperty("--light-mask", `url("${cacheTexture(id).src}")`);
+    }
+
+    // Наведение мышью: половина яркости, БЕЗ затемнения фона.
+    function previewTexture(id) {
+      applyTexture(id, 0.5);
+    }
+
+    // После ухода курсора вернуть состояние выбранного стола (или погасить).
+    function restoreSelection() {
+      if (selectedId != null) showTexture(selectedId);
+      else hideTexture();
+    }
+
+    function hideTexture() {
+      lightLayers.forEach((layer) => {
+        layer.style.opacity = "0";
+      });
+      plan.style.removeProperty("--light-mask");
+    }
+
+    // Занятые столы затемняем слоем, замаскированным объединением их световых текстур.
+    function updateOccupiedMask(ids) {
+      if (ids.length === 0) {
+        plan.removeAttribute("data-has-occupied");
+        plan.style.removeProperty("--occ-mask");
+        return;
+      }
+      const mask = ids.map((id) => `url("${cacheTexture(id).src}")`).join(", ");
+      plan.style.setProperty("--occ-mask", mask);
+      plan.toggleAttribute("data-has-occupied", true);
+    }
+
+    const guests = () => parseInt(guestsSel.value, 10) || 2;
+
+    const occupied = (id) => {
+      const seed = Math.sin(id * 17.23 + selMins() * 0.061 + dateSeed() * 1.37) * 10000;
+      return (seed - Math.floor(seed)) < loadAt(selMins());
+    };
+
+    function stateOf(el) {
+      const id = Number(el.dataset.id);
+      const seats = Number(el.dataset.seats);
+      if (occupied(id)) return "occupied";
+      if (seats < guests()) return "small";
+      return selectedId === id ? "selected" : "free";
+    }
+
+    function updatePeriod() {
+      plan.dataset.period = selMins() >= 18 * 60 ? "night" : "day";
+    }
+
+    // Minuten-Spalte nur neu aufbauen, wenn sich das disabled-Muster ändert
+    // (sonst Flackern bei jedem Stundenwechsel).
+    let lastMinSig = "";
+    function syncMinuteItems() {
+      const sig = MINUTES.map((_, i) => (minDisabled(i) ? "1" : "0")).join("");
+      if (sig === lastMinSig) return;
+      lastMinSig = sig;
+      minWheel.setItems(minItems(), minIdx);
+    }
+
+    // ---- Generisches Scroll-Rad (geometrie-basiert, JS-Snap) ----
+    function makeWheel(colEl, { onChange, onSettle }) {
+      let items = [];
+      let index = 0;
+      let raf = 0;
+      let settleT = 0; // Snap nach dem Scrollen
+      let progT = 0;   // Reset des programmatic-Flags (eigener Timer!)
+      let programmatic = false;
+
+      // welches Item liegt wirklich in der Mitte? — über echte Geometrie,
+      // unabhängig von Spacer-/Padding-Rundungen (verhindert Halb-Zeilen-Versatz).
+      const centeredIndex = () => {
+        const lis = colEl.children;
+        if (!lis.length) return 0;
+        const mid = colEl.scrollTop + colEl.clientHeight / 2;
+        let best = 0, bestD = Infinity;
+        for (let i = 0; i < lis.length; i++) {
+          const c = lis[i].offsetTop + lis[i].offsetHeight / 2;
+          const d = Math.abs(c - mid);
+          if (d < bestD) { bestD = d; best = i; }
+        }
+        return best;
+      };
+
+      const targetTop = (i) => {
+        const li = colEl.children[i];
+        return li.offsetTop - (colEl.clientHeight - li.offsetHeight) / 2;
+      };
+
+      const paint = () => {
+        const lis = colEl.children;
+        for (let i = 0; i < lis.length; i++) {
+          const d = Math.abs(i - index);
+          lis[i].toggleAttribute("data-active", d === 0);
+          lis[i].toggleAttribute("data-near", d === 1);
+        }
+      };
+
+      colEl.addEventListener("scroll", () => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          const i = centeredIndex();
+          if (i !== index) {
+            index = i;
+            paint();
+            if (!programmatic) onChange && onChange(index);
+          }
+          clearTimeout(settleT);
+          settleT = setTimeout(() => {
+            // exakt auf das mittige Item einrasten (JS-Snap)
+            if (Math.abs(colEl.scrollTop - targetTop(index)) > 1) {
+              api.setIndex(index, true);
+            } else {
+              onSettle && onSettle(index);
+            }
+          }, 110);
+        });
+      }, { passive: true });
+
+      const api = {
+        setItems(newItems, keepIndex) {
+          items = newItems;
+          colEl.innerHTML = newItems
+            .map((it) => `<div class="dt-item"${it.disabled ? " data-disabled" : ""}>${it.label}</div>`)
+            .join("");
+          api.setIndex(keepIndex == null ? Math.min(index, items.length - 1) : keepIndex, false);
+        },
+        setIndex(i, smooth) {
+          i = Math.max(0, Math.min(items.length - 1, i));
+          index = i;
+          programmatic = true;
+          clearTimeout(settleT);
+          clearTimeout(progT);
+          colEl.scrollTo({ top: targetTop(i), behavior: smooth ? "smooth" : "auto" });
+          paint();
+          progT = setTimeout(() => { programmatic = false; }, smooth ? 360 : 40);
+        },
+        getIndex: () => index,
+      };
+      return api;
+    }
+
+    // ---- Verfügbarkeit der Stunden/Minuten (2-Std-Vorlauf für heute) ----
+    const hourDisabled = (i) => dateIdx === 0 && HOURS[i] * 60 + MINUTES[MINUTES.length - 1] < lowerBound();
+    const minDisabled = (i) => dateIdx === 0 && HOURS[hourIdx] * 60 + MINUTES[i] < lowerBound();
+    const hourItems = () => HOURS.map((h, i) => ({ label: pad(h), disabled: hourDisabled(i) }));
+    const minItems = () => MINUTES.map((m, i) => ({ label: pad(m), disabled: minDisabled(i) }));
+    const firstEnabledHour = () => { for (let i = 0; i < HOURS.length; i++) if (!hourDisabled(i)) return i; return HOURS.length - 1; };
+    const firstEnabledMin = () => { for (let i = 0; i < MINUTES.length; i++) if (!minDisabled(i)) return i; return MINUTES.length - 1; };
+
+    function defaultSelection() {
+      const lb = nowMins + 120;
+      if (lb <= OPEN_END) {
+        for (let h = 0; h < HOURS.length; h++)
+          for (let m = 0; m < MINUTES.length; m++)
+            if (HOURS[h] * 60 + MINUTES[m] >= lb) { dateIdx = 0; hourIdx = h; minIdx = m; return; }
+      }
+      dateIdx = 1; hourIdx = 0; minIdx = 0; // morgen, 12:00
+    }
+
+    function updateAll() {
+      dateInput.value = dateItems[dateIdx].value;
+      timeInput.value = fmtTime(selMins());
+      if (dateSel) dateSel.value = String(dateIdx);
+      if (timeSel) timeSel.value = String(selMins());
+      updatePeriod();
+      render();
+    }
+
+    // ---- Desktop-Dropdowns (klassische Auswahl statt Rad) ----
+    function setTimeFromMins(m, syncWheels) {
+      hourIdx = HOURS.indexOf(Math.floor(m / 60));
+      minIdx = MINUTES.indexOf(m % 60);
+      if (syncWheels) { hourWheel.setIndex(hourIdx, false); minWheel.setIndex(minIdx, false); }
+    }
+
+    function rebuildTimeSel() {
+      if (!timeSel) return;
+      timeSel.innerHTML = SLOTS.map((m) => {
+        const dis = dateIdx === 0 && m < lowerBound();
+        return `<option value="${m}"${dis ? " disabled" : ""}>${fmtTime(m)} Uhr</option>`;
+      }).join("");
+      timeSel.value = String(selMins());
+    }
+
+    function initDesktopControls() {
+      if (!dateSel) return;
+      dateSel.innerHTML = dateItems.map((d, i) => `<option value="${i}">${d.label}</option>`).join("");
+      dateSel.value = String(dateIdx);
+      rebuildTimeSel();
+
+      dateSel.addEventListener("change", () => {
+        dateIdx = Number(dateSel.value);
+        selectedId = null;
+        dateWheel.setIndex(dateIdx, false);
+        hourWheel.setItems(hourItems(), hourIdx);
+        syncMinuteItems();
+        if (dateIdx === 0 && selMins() < lowerBound()) {
+          const m = SLOTS.find((x) => x >= lowerBound());
+          setTimeFromMins(m != null ? m : SLOTS[SLOTS.length - 1], true);
+        }
+        rebuildTimeSel();
+        updateAll();
+      });
+
+      timeSel.addEventListener("change", () => {
+        setTimeFromMins(Number(timeSel.value), true);
+        selectedId = null;
+        updateAll();
+      });
+    }
+
+    // Auf gültige Zeit zurückrasten (z. B. 2-Std-Regel heute). Setzt das
+    // LOGISCHE Rad-Indexpaar explizit, da setIndex onChange unterdrückt.
+    function clampToValid() {
+      if (hourDisabled(hourIdx)) {
+        hourIdx = firstEnabledHour();
+        hourWheel.setIndex(hourIdx, true);
+        syncMinuteItems();
+      }
+      if (minDisabled(minIdx)) {
+        minIdx = firstEnabledMin();
+        minWheel.setIndex(minIdx, true);
+      }
+      updateAll();
+    }
+
+    const dateWheel = makeWheel(dateCol, {
+      onChange: (i) => {
+        dateIdx = i; selectedId = null;
+        hourWheel.setItems(hourItems(), hourIdx);
+        syncMinuteItems();
+        updateAll();
+      },
+      onSettle: () => clampToValid(),
+    });
+    const hourWheel = makeWheel(hourCol, {
+      onChange: (i) => {
+        hourIdx = i; selectedId = null;
+        syncMinuteItems();
+        updateAll();
+      },
+      onSettle: () => clampToValid(),
+    });
+    const minWheel = makeWheel(minCol, {
+      onChange: (i) => { minIdx = i; selectedId = null; updateAll(); },
+      onSettle: () => clampToValid(),
+    });
+
+    function render() {
+      let freeFit = 0;
+      const occupiedIds = [];
+
+      tableBtns.forEach((el) => {
+        const st = stateOf(el);
+        el.dataset.state = st;
+        el.setAttribute("aria-disabled", String(st === "occupied" || st === "small"));
+        if (st === "free") freeFit++;
+        if (st === "occupied") occupiedIds.push(Number(el.dataset.id));
+      });
+
+      updateOccupiedMask(occupiedIds);
+
+      if (selectedId != null) {
+        const selected = tableBtns.find((e) => Number(e.dataset.id) === selectedId);
+        if (!selected || selected.dataset.state !== "selected") selectedId = null;
+      }
+
+      const selected = tableBtns.find((e) => Number(e.dataset.id) === selectedId);
+      if (selected) {
+        showTexture(Number(selected.dataset.id));
+        plan.toggleAttribute("data-has-selection", true);
+      } else {
+        plan.removeAttribute("data-has-selection");
+        hideTexture();
+      }
+
+      updateSummary(freeFit);
+
+      // Состояние занятости изменилось — пересортируем очередь (свободные вперёд).
+      if (preloadStarted) {
+        prioritizePreload();
+        pumpPreload();
+      }
+    }
+
+    function updateSummary(freeFit) {
+      tischInput.value = selectedId ?? "";
+      timeInput.value = fmtTime(selMins());
+
+      const dateStr = dateItems[dateIdx].date.toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "long" });
+
+      if (selectedId != null) {
+        const el = tableBtns.find((e) => Number(e.dataset.id) === selectedId);
+        summaryText.innerHTML = `<span class="text-ivory">Tisch ${selectedId}</span> - ${el.dataset.zone} (${el.dataset.seats} Plaetze) - ${dateStr}, ${fmtTime(selMins())} Uhr - ${guests()} ${guests() === 1 ? "Person" : "Personen"}`;
+        clearBtn.classList.remove("hidden");
+        showInfo(el);
+        return;
+      }
+
+      clearBtn.classList.add("hidden");
+      if (freeFit === 0) {
+        summaryText.textContent = "Zu dieser Uhrzeit ist kein passender Tisch frei - bitte andere Zeit waehlen.";
+      } else {
+        summaryText.textContent = "Tippen Sie einen hell markierten Tisch an, um ihn auszuwaehlen.";
+      }
+    }
+
+    function showInfo(el) {
+      const st = el.dataset.state;
+      infoEmpty.classList.add("hidden");
+      infoCard.classList.remove("hidden");
+      infoCard.querySelector("[data-info-num]").textContent = el.dataset.id;
+      infoCard.querySelector("[data-info-zone]").textContent = el.dataset.zone;
+      infoCard.querySelector("[data-info-seats]").textContent = `${el.dataset.seats} Plaetze`;
+
+      const badge = infoCard.querySelector("[data-info-status]");
+      const map = {
+        free: ["Frei", "background:rgba(91,191,122,.15);color:#7fcf97"],
+        selected: ["Ausgewaehlt", "background:rgba(212,175,106,.22);color:#f2d691"],
+        occupied: ["Belegt", "background:rgba(168,83,78,.18);color:#d99"],
+        small: ["Zu klein fuer Ihre Gruppe", "background:rgba(120,120,120,.15);color:#a89f8d"],
+      };
+      badge.textContent = map[st][0];
+      badge.setAttribute("style", map[st][1]);
+    }
+
+    function selectTable(el) {
+      showInfo(el);
+      if (el.dataset.state !== "free") return;
+      selectedId = Number(el.dataset.id);
+      render();
+    }
+
+    // Ховер по свободному столу: превью текстуры на половине яркости, без затемнения.
+    function hoverPreview(el) {
+      showInfo(el);
+      if (el.dataset.state === "free" && Number(el.dataset.id) !== selectedId) {
+        previewTexture(Number(el.dataset.id));
+      }
+    }
+
+    // Tastatur-Bedienung der Räder (Pfeiltasten)
+    [[dateCol, dateWheel], [hourCol, hourWheel], [minCol, minWheel]].forEach(([col, wheel]) => {
+      col.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowUp" || e.key === "ArrowLeft") { wheel.setIndex(wheel.getIndex() - 1, true); e.preventDefault(); }
+        else if (e.key === "ArrowDown" || e.key === "ArrowRight") { wheel.setIndex(wheel.getIndex() + 1, true); e.preventDefault(); }
+      });
+    });
+
+    tableBtns.forEach((el) => {
+      el.addEventListener("click", () => selectTable(el));
+      el.addEventListener("mouseenter", () => hoverPreview(el));
+      el.addEventListener("mouseleave", restoreSelection);
+      el.addEventListener("focus", () => hoverPreview(el));
+      el.addEventListener("blur", restoreSelection);
+    });
+
+    guestsSel.addEventListener("change", () => {
+      selectedId = null;
+      render();
+    });
+
+    clearBtn.addEventListener("click", () => {
+      selectedId = null;
+      render();
+    });
+
+    // Räder befüllen und initialen Zustand rendern
+    defaultSelection();
+    dateWheel.setItems(dateItems.map((d) => ({ label: d.label })), dateIdx);
+    hourWheel.setItems(hourItems(), hourIdx);
+    minWheel.setItems(minItems(), minIdx);
+    lastMinSig = MINUTES.map((_, i) => (minDisabled(i) ? "1" : "0")).join("");
+    initDesktopControls();
+    updateAll();
+
+    // Bei Wechsel Desktop<->Mobil die jeweils sichtbare UI neu synchronisieren
+    let wasMobile = window.matchMedia("(max-width: 767px)").matches;
+    window.addEventListener("resize", () => {
+      const m = window.matchMedia("(max-width: 767px)").matches;
+      if (m === wasMobile) return;
+      wasMobile = m;
+      if (m) {
+        dateWheel.setIndex(dateIdx, false);
+        hourWheel.setIndex(hourIdx, false);
+        minWheel.setIndex(minIdx, false);
+      } else {
+        rebuildTimeSel();
+        if (dateSel) dateSel.value = String(dateIdx);
+      }
+    });
+
+    // Фоновая подгрузка текстур: стартуем заранее (за ~целый экран до секции),
+    // чтобы к моменту, когда юзер докрутит до плана, все 12 уже были в памяти.
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            startPreload();
+            io.disconnect();
+          }
+        },
+        { rootMargin: "900px 0px" }
+      );
+      io.observe(plan);
+    } else {
+      startPreload();
+    }
+    // Подстраховка: если до секции так и не дошли — догрузим на простое.
+    if (window.requestIdleCallback) {
+      window.requestIdleCallback(() => startPreload(), { timeout: 4000 });
+    } else {
+      window.setTimeout(() => startPreload(), 2000);
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      if (!tischInput.value) {
+        hint.textContent = "Bitte waehlen Sie zuerst einen freien Tisch im Saalplan.";
+        hint.className = "mt-3 text-center text-sm text-[#d99]";
+        form.querySelector(".table-hit[data-state='free']")?.focus();
+        return;
+      }
+
+      hint.innerHTML = `
+        <span class="block font-display text-2xl text-brass-300">Vielen Dank!</span>
+        <span class="mt-1 block text-muted">Tisch ${tischInput.value} fuer den ${dateInput.value} um ${timeInput.value} Uhr ist vorgemerkt - Sie erhalten Ihre Bestaetigung per E-Mail.</span>`;
+      hint.className = "mt-4 rounded-sm border border-brass-400/40 bg-brass-400/10 px-5 py-5 text-center text-sm";
+      hint.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  })();
+</script> </main> <footer class="border-t border-line bg-night"> <div class="mx-auto max-w-6xl px-5 py-14 sm:px-8"> <div class="flex flex-col items-center gap-8 text-center"> <a href="/" class="font-display text-3xl font-medium tracking-wide text-ivory">
+NOIR<span class="text-brass-400">.</span> </a> <div class="rule-gold is-center mx-auto"></div> <p class="max-w-md text-sm font-light leading-relaxed text-muted">
+Fine Dining am Gärtnerplatz. Eine reduzierte, saisonale Küche und eine
+        Weinkarte mit Charakter – im Herzen von München.
+</p> <nav class="flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-sm" aria-label="Footer"> <a href="/#philosophie" class="font-light text-muted transition-colors hover:text-ivory">Philosophie</a><a href="/menu" class="font-light text-muted transition-colors hover:text-ivory">Speisekarte</a><a href="/#atmosphaere" class="font-light text-muted transition-colors hover:text-ivory">Atmosphäre</a><a href="/reservierung" class="font-light text-muted transition-colors hover:text-ivory">Reservierung</a> </nav> <!-- Social --> <div class="flex items-center gap-3"> <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="grid h-10 w-10 place-items-center rounded-full text-muted ring-1 ring-line transition-colors hover:text-brass-300 hover:ring-brass-400/60"> <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"> <path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9A5.5 5.5 0 0 1 16.5 22h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 1.8A3.7 3.7 0 0 0 3.8 7.5v9a3.7 3.7 0 0 0 3.7 3.7h9a3.7 3.7 0 0 0 3.7-3.7v-9a3.7 3.7 0 0 0-3.7-3.7h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4ZM17.4 6a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z"></path> </svg> </a><a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="grid h-10 w-10 place-items-center rounded-full text-muted ring-1 ring-line transition-colors hover:text-brass-300 hover:ring-brass-400/60"> <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"> <path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.25-1.5 1.55-1.5h1.65V4.6c-.29-.04-1.27-.12-2.4-.12-2.38 0-4 1.45-4 4.12v2.3H7.8V14h2.45v8h3.25Z"></path> </svg> </a><a href="https://www.google.com/maps/search/?api=1&query=Gärtnerplatz+7+80469+München" target="_blank" rel="noopener noreferrer" aria-label="Google Maps" class="grid h-10 w-10 place-items-center rounded-full text-muted ring-1 ring-line transition-colors hover:text-brass-300 hover:ring-brass-400/60"> <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"> <path d="M12 2c3.87 0 7 3.13 7 7 0 5.25-7 13-7 13S5 14.25 5 9c0-3.87 3.13-7 7-7Zm0 4.5A2.5 2.5 0 1 0 12 11.5 2.5 2.5 0 0 0 12 6.5Z"></path> </svg> </a> </div> </div> <div class="mt-12 flex flex-col items-center gap-3 border-t border-line pt-6 text-xs tracking-wide text-muted sm:flex-row sm:justify-between"> <p>© 2026 NOIR Fine Dining · Gärtnerplatz 7, 80469 München</p> <nav class="flex items-center gap-5" aria-label="Rechtliches"> <a href="/impressum" class="transition-colors hover:text-ivory">Impressum</a><a href="/datenschutz" class="transition-colors hover:text-ivory">Datenschutz</a> </nav> </div> </div> </footer>  </body></html>
